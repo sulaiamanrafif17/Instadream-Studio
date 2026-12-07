@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instadream Studio — UI Generator untuk Produksi Film (@aninditasafitri)</title>
+  <!-- Optional Google Font for authentic cursive wordmark; gracefully falls back offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=62" />
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- TOP BAR -->
+    <header class="studio-topbar">
+      <div class="brand-lockup">
+        <div class="brand-badge">Id</div>
+        <div>
+          <span class="brand-title">Instadream Studio</span>
+          <span class="brand-sub">Film Prop UI Engine · @aninditasafitri</span>
+        </div>
+      </div>
+
+      <nav class="topbar-center" id="assetTabs">
+        <button class="asset-tab-btn active" data-screen="beranda">🏠 Beranda</button>
+        <button class="asset-tab-btn" data-screen="upload_vfx">📤 Upload VFX</button>
+        <button class="asset-tab-btn" data-screen="popup_vfx">✨ Pop-Up VFX</button>
+        <button class="asset-tab-btn" data-screen="profil">👤 Profil</button>
+        <button class="asset-tab-btn" data-screen="reels">🎬 Reels</button>
+        <button class="asset-tab-btn" data-screen="post">🖼️ Postingan</button>
+        <button class="asset-tab-btn" data-screen="komentar">💬 Komentar</button>
+        <button class="asset-tab-btn" data-screen="vfx_studio" style="color:#a78bfa;">🎥 VFX Studio</button>
+        <button class="asset-tab-btn" id="btnTopSequence" data-open-seq="true" style="color:#38bdf8;">🎞️ Sutradara</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="studio-btn" id="btnSaveProjectQuick" title="Simpan perubahan ke projek di aplikasi">💾 Simpan Projek</button>
+        <button class="studio-btn" id="btnOpenProjects" title="Kelola daftar projek tersimpan">📁 Projek</button>
+        <button class="studio-btn primary" id="btnTopRenderVideo4K" title="Render Video 4K 25fps dari tab aktif">🎬 Video 4K</button>
+        <button class="studio-btn" id="btnSnapshot4K" title="Simpan gambar PNG 4K Ukuran HP (2160×3840)">📸 PNG 4K</button>
+        <button class="studio-btn record-btn" id="btnRecordMode" title="Mode layar bersih 9:16 siap rekam OBS/Screen Recorder">⏺ Mode Rekam</button>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="studio-workspace">
+      <!-- LEFT SIDEBAR: Global Film & VFX Controls -->
+      <aside class="studio-left">
+        <div class="panel-card">
+          <div class="panel-card-title">Identitas Akun Global</div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <img id="sidebarAvatarPreview" src="" alt="Anindita" style="width:46px; height:46px; border-radius:50%; object-fit:cover; border:2px solid #0095f6;" />
+            <div style="flex:1; min-width:0;">
+              <div id="sidebarUsernameLabel" style="font-size:13px; font-weight:700;">@aninditasafitri</div>
+              <div style="font-size:11px; color:var(--studio-muted);">Foto berlaku di semua layar</div>
+            </div>
+          </div>
+          <label class="file-drop-btn">
+            📷 Ganti Foto Profil Anindita
+            <input type="file" id="inputGlobalAvatar" accept="image/*" hidden />
+          </label>
+          <div class="field" style="margin-top:2px;">
+            <label>Nama Aplikasi (Logo Header)</label>
+            <input type="text" id="inputAppName" value="Instadream" placeholder="Instadream" />
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-card-title">Tampilan HP &amp; Chroma VFX</div>
+          <div class="field">
+            <label>Tema Aplikasi Instadream</label>
+            <div class="segmented">
+              <button class="seg-btn active" data-theme-pick="dark">🌙 Dark Mode</button>
+              <button class="seg-btn" data-theme-pick="light">☀️ Light</button>
+            </div>
+          </div>
+
+          <label class="toggle-row">
+            <span>Tampilkan Bezel Frame HP</span>
+            <input type="checkbox" id="chkPhoneBezel" checked />
+          </label>
+
+          <label class="toggle-row">
+            <span>Tampilkan Status Bar (Jam/Sinyal)</span>
+            <input type="checkbox" id="chkStatusBar" checked />
+          </label>
+
+          <div class="field">
+            <label>Jam di Status Bar</label>
+            <input type="text" id="inputStatusTime" value="20:09" />
+          </div>
+
+          <label class="toggle-row">
+            <span>Tracking Markers VFX (+)</span>
+            <input type="checkbox" id="chkTrackingMarkers" />
+          </label>
+
+          <label class="toggle-row">
+            <span>Clean Key (Hapus Bayangan Reels)</span>
+            <input type="checkbox" id="chkCleanKey" />
+          </label>
+          <p class="hint-text">Aktifkan <b>Clean Key</b> saat memakai Greenscreen di Reels agar warna #00FF00 100% rata tanpa gradasi gelap.</p>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-card-title">Kontrol Animasi Cepat</div>
+          <button class="studio-btn primary sm" id="btnQuickSequencePlay" style="justify-content:center; background:linear-gradient(135deg,#0095f6,#0284c7);">🎞️ Putar Sequence Full</button>
+          <div style="display:flex; gap:6px;">
+            <button class="studio-btn primary sm" id="btnQuickUploadPlay" style="flex:1; justify-content:center;">▶ Upload 0–100%</button>
+            <button class="studio-btn sm" id="btnQuickUploadReset" title="Reset 0%">↺ 0%</button>
+          </div>
+          <button class="studio-btn sm" id="btnQuickLiveComments" style="justify-content:center;">💬 Simulasi Komentar Masuk</button>
+          <p class="hint-text">
+            Shortcut di Mode Rekam:<br/>
+            <span class="kbd">S</span> Putar / Stop Sequence Full<br/>
+            <span class="kbd">Space</span> Play/Pause Upload<br/>
+            <span class="kbd">R</span> Reset Upload ke 0%<br/>
+            <span class="kbd">H</span> Sembunyikan tombol HUD<br/>
+            <span class="kbd">Esc</span> Keluar Mode Rekam
+          </p>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-card-title">
+            <span>Rekam &amp; Render · Strict 25fps CFR</span>
+            <span id="renderResBadge" style="color:#38bdf8; font-size:10px;">1080×1920</span>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Resolusi</label>
+              <select id="selectRenderRes">
+                <option value="1080_vertical" selected>FHD 9:16 (1080×1920)</option>
+                <option value="4k_vertical">4K 9:16 (2160×3840)</option>
+                <option value="4k_dci_flat">4K 1.85:1 (3996×2160)</option>
+                <option value="4k_phone_exact">4K HP Full (1846×3996)</option>
+                <option value="4k_landscape">4K 16:9 (3840×2160)</option>
+                <option value="1080_landscape">FHD 16:9 (1920×1080)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>FPS</label>
+              <select id="selectRenderFps">
+                <option value="25" selected>25 fps (Film)</option>
+                <option value="30">30 fps</option>
+                <option value="24">24 fps</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>Format Video</label>
+              <select id="selectRenderFormat">
+                <option value="mp4" selected>MP4 (H.264)</option>
+                <option value="mov">MOV (QuickTime)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Mode Rekam</label>
+              <select id="selectRenderAutoMode">
+                <option value="current_tab" selected>Otomatis: Tab Aktif</option>
+                <option value="sequence">Otomatis: Sequence</option>
+                <option value="upload">Otomatis: Upload</option>
+                <option value="manual">Manual (Start/Stop)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>Latar VFX Render</label>
+              <select id="selectRenderVfxBg">
+                <option value="black" selected>Hitam (Screen/Add)</option>
+                <option value="green">Green Screen (#00FF00)</option>
+                <option value="blue">Blue Screen (#0000FF)</option>
+                <option value="alpha">Transparan (Alpha)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Durasi (dtk, 0=Auto)</label>
+              <input type="number" id="inpRenderDurSec" min="0" max="120" step="0.5" value="0" title="0 = ikuti durasi animasi/upload tab aktif; atau isi angka detik sendiri" />
+            </div>
+          </div>
+
+          <button class="studio-btn record-btn sm" id="btnToggleRender4K" style="justify-content:center;">
+            🎬 Render Video 1080×1920 25fps
+          </button>
+          <div id="render4kStatus" style="display:none; font-size:11px; color:#fda4af; font-weight:600; text-align:center;">
+            ● Merender 1080×1920 @ 25fps CFR... (Frame 0)
+          </div>
+          <button class="studio-btn sm" id="btnSidebarSnap4K" style="justify-content:center;">
+            📸 Export Gambar PNG 4K
+          </button>
+          <button class="studio-btn sm" id="btnCopyProresCmd" style="justify-content:center;" title="Salin perintah FFmpeg untuk ubah hasil .webm menjadi ProRes 422 (.mov) 25fps">
+            🎞️ Salin Perintah ProRes 422 (.mov)
+          </button>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-card-title">Manajemen Data &amp; Repo</div>
+          <button class="studio-btn primary sm" id="btnQuickSaveRepoFile" style="justify-content:center;" title="Simpan semua foto & editan ke file terpisah project-save.json di folder localhost">💾 Simpan Data ke Repo (project-save.json)</button>
+          <button class="studio-btn sm" id="btnQuickDelRepoFile" style="justify-content:center; color:#fda4af;" title="Hapus file project-save.json agar aplikasi bersih tanpa data pribadi">🗑 Hapus Data Repo (project-save.json)</button>
+          <button class="studio-btn sm" id="btnRestoreLegacy" style="justify-content:center;">🔄 Pulihkan Editan Lama (v1–v7)</button>
+          <button class="studio-btn danger sm" id="btnResetAll" style="justify-content:center;">♻️ Reset Semua ke Default</button>
+        </div>
+      </aside>
+
+      <!-- CENTER STAGE: 9:16 Mobile Preview -->
+      <section class="studio-stage" id="studioStage">
+        <div class="stage-toolbar">
+          <span>Zoom:</span>
+          <select id="selectZoom">
+            <option value="auto" selected>Auto Fit</option>
+            <option value="0.72">72%</option>
+            <option value="0.85">85%</option>
+            <option value="1">100%</option>
+            <option value="1.15">115%</option>
+          </select>
+          <span class="stage-divider"></span>
+          <span>Latar Rekam:</span>
+          <select id="selectRecordBg">
+            <option value="black">Hitam (#000)</option>
+            <option value="green">Greenscreen (#0F0)</option>
+          </select>
+          <span class="stage-divider"></span>
+          <span id="stageResolutionLabel">9:16 · 375×812</span>
+        </div>
+
+        <div class="phone-scale-wrapper" id="phoneScaleWrapper">
+          <div class="phone-frame" id="phoneFrame">
+            <div class="phone-screen" id="phoneScreen" data-ig-theme="dark">
+              <!-- Dynamic 9:16 Instadream Mobile UI rendered here -->
+            </div>
+          </div>
+        </div>
+
+        <div class="vfx-studio-container" id="vfxStudioContainer" style="display:none;">
+          <!-- Dynamic Match-Footage VFX Compositor & Tracker rendered here -->
+        </div>
+      </section>
+
+      <!-- RIGHT SIDEBAR: Contextual Live Editor -->
+      <aside class="studio-right" id="inspectorPanel">
+        <!-- Contextual controls rendered dynamically by app.js -->
+      </aside>
+    </main>
+  </div>
+
+  <!-- FLOATING HUD FOR CLEAN RECORDING MODE -->
+  <div class="recording-hud" id="recordingHud">
+    <span class="seq-status-pill" id="hudSeqStatus" style="display:none;">Sequence...</span>
+    <button class="studio-btn primary sm" id="hudSeqPlay">🎞️ Putar Sequence (S)</button>
+    <button class="studio-btn sm" id="hudUploadPlay">▶ Upload 0–100%</button>
+    <button class="studio-btn sm" id="hudUploadReset">↺ 0%</button>
+    <button class="studio-btn sm" id="hudHideBtn" title="Tekan H untuk munculkan kembali">👁 HUD (H)</button>
+    <button class="studio-btn danger sm" id="hudExitRecord">✕ Keluar (Esc)</button>
+  </div>
+
+  <div class="studio-toast" id="studioToast"></div>
+  <input type="file" id="inputUploadOwnStory" accept="image/*,video/*" hidden />
+
+  <script src="icons.js?v=62"></script>
+  <script src="data.js?v=62"></script>
+  <script src="app.js?v=62"></script>
+</body>
+</html>
